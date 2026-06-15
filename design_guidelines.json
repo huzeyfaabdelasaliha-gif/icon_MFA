@@ -1,0 +1,108 @@
+{
+  "theme": "dark",
+  "archetype": "4_swiss_high_contrast",
+  "domain": "Security / SaaS Auth PoC",
+  "typography": {
+    "headings": {
+      "font_family": "Outfit",
+      "import_url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap",
+      "style": "Radical weight contrast, tracking-tight to tracking-tighter for larger sizes."
+    },
+    "body": {
+      "font_family": "JetBrains Mono",
+      "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap",
+      "style": "Technical, precise, monospace aesthetic for data, inputs, and primary body copy."
+    },
+    "hierarchy_rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-light",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "body": "text-base leading-relaxed text-gray-400",
+      "labels": "text-xs tracking-[0.2em] uppercase text-gray-500 font-bold",
+      "code_input": "text-3xl sm:text-4xl text-center tracking-[0.5em] font-bold text-white"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#030303",
+      "surface": "#0A0A0A",
+      "surface_elevated": "#111111"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#52525B"
+    },
+    "accent": {
+      "primary": "#2563EB",
+      "primary_hover": "#3B82F6",
+      "signal_blue": "#3A76F0",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444"
+    },
+    "border": {
+      "default": "rgba(255, 255, 255, 0.1)",
+      "focus": "rgba(58, 118, 240, 0.5)"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing Philosophy with Grid Borders (Technical Look).",
+    "container_padding": "p-8 md:p-12 lg:p-16",
+    "auth_layout": "Asymmetric split screen. Left: Abstract 3D/Network visual with overlay. Right: Auth forms. Ensure right side is centered with generous breathing room.",
+    "dashboard_grid": "Control Room Grid. Base: grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Tight gap-4 or gap-6. Exposed skeleton borders.",
+    "border_radius": "rounded-none or minimal rounded-sm (2px-4px). No pill-shaped buttons. Brutalist edges."
+  },
+  "surfaces_and_micro_themes": {
+    "auth_card": "Flat background, 1px subtle border border-white/10, no shadow. Backdrop blur only if overlapping image.",
+    "inputs": "bg-transparent border-b border-white/20 rounded-none focus:border-blue-500 focus:ring-0 px-0 py-2 transition-colors. Monospace text inside inputs.",
+    "buttons": "bg-white text-black font-bold uppercase tracking-widest hover:bg-gray-200 transition-all duration-300. For primary Signal actions, use bg-blue-600 text-white hover:bg-blue-500.",
+    "otp_boxes": "w-14 h-16 border border-white/20 bg-black text-center text-2xl focus:border-blue-500 focus:shadow-[0_0_15px_rgba(58,118,240,0.3)] transition-all"
+  },
+  "motion_and_interactions": {
+    "hover_states": "Crisp transitions. Opacity changes or hard color swaps. No mushy easing.",
+    "focus_states": "High contrast ring or bottom border highlight. Essential for accessibility.",
+    "page_transitions": "Staggered fade up for form elements.",
+    "button_hover": "-translate-y-px shadow-[0_4px_14px_0_rgba(255,255,255,0.1)]"
+  },
+  "media": {
+    "images": {
+      "auth_hero": {
+        "url": "https://images.unsplash.com/photo-1750969185331-e03829f72c7d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhcmslMjBuZXR3b3JrJTIwbm9kZXxlbnwwfHx8fDE3ODEwMDM2MjR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract blue lines and dots on black background",
+        "usage": "Left side of the auth split screen (Login/Signup). Add a subtle dark gradient overlay (bg-black/40) so text/logos placed on it remain legible."
+      },
+      "otp_illustration": {
+        "url": "https://images.unsplash.com/photo-1585079374502-415f8516dcc3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwxfHxmaW5nZXJwcmludCUyMHNlY3VyaXR5JTIwbG9ja3xlbnwwfHx8fDE3ODEwMDM2MjR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Fingerprint security lock",
+        "usage": "Use as a background or side visual for the OTP verification page."
+      },
+      "dashboard_empty_state": {
+        "url": "https://images.unsplash.com/photo-1625014618427-fbc980b974f5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhcmslMjBuZXR3b3JrJTIwbm9kZXxlbnwwfHx8fDE3ODEwMDM2MjR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Black and silver round ball (abstract)",
+        "usage": "Use as an avatar placeholder or abstract widget decoration in the dashboard."
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5, absolute technical precision."
+    }
+  },
+  "components_strategy": {
+    "forms": "Use pure HTML + Tailwind for structural layouts to ensure asymmetry. Use customized Shadcn for complex logic (if needed), but style them strictly to match the brutalist, sharp-edged theme.",
+    "buttons": "Custom HTML/Tailwind buttons. Standard Shadcn buttons are too generic. Use sharp corners.",
+    "toast_notifications": "Sonner with dark theme, sharp corners, and high-contrast borders.",
+    "testing_attributes": "All interactive elements MUST include data-testid attributes (e.g., data-testid=\"login-submit-button\")."
+  },
+  "instructions_to_main_agent": [
+    "Load fonts Outfit and JetBrains Mono in index.css.",
+    "Override default Tailwind gray with neutral/zinc for a colder, technical feel.",
+    "Set global background to #030303 and text to #FFFFFF.",
+    "Auth Pages (Sign Up, Login): Implement a 50/50 or 40/60 split-screen layout. Left side should feature the 'auth_hero' image with a dark overlay and a stark typographic brand statement. Right side houses the form.",
+    "OTP Page: Use a centered, highly focused bento card layout. The input must use the JetBrains Mono font for the code.",
+    "Dashboard: Implement 'The Control Room Grid'. Add visible grid borders (border-collapse style) to separate widgets.",
+    "Avoid pill shapes. Keep border-radius to 0 or 2px max.",
+    "Ensure input fields have an accessible focus state (e.g., border-blue-500).",
+    "Always apply data-testid to critical elements."
+  ]
+}

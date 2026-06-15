@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  signal-cli:
+    image: bbernhard/signal-cli-rest-api:latest
+    container_name: signal-cli
+    restart: unless-stopped
+    environment:
+      - MODE=normal   # use 'native' for higher throughput once SIGNAL_SENDER_NUMBER is registered
+    ports:
+      - "8080:8080"
+    volumes:
+      - signal-cli-config:/home/.local/share/signal-cli
+
+  backend:
+    build:
+      context: ./backend
+    container_name: mfa-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      - SIGNAL_CLI_REST_URL=http://signal-cli:8080
+      - CORS_ORIGINS=*
+    ports:
+      - "8001:8001"
+    depends_on:
+      - signal-cli
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: mfa-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  signal-cli-config:
